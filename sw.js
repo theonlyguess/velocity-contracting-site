@@ -1,8 +1,6 @@
 /* Minimal service worker: offline shell for install / home-screen use */
-var CACHE = "velocity-v12";
+var CACHE = "velocity-v13";
 var ASSETS = [
-  "./",
-  "./index.html",
   "./services.html",
   "./about.html",
   "./contracting.html",
@@ -42,6 +40,11 @@ self.addEventListener("activate", function (event) {
 
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
+  // Pages are network first so a new homepage is never hidden behind an old cached copy.
+  if (event.request.mode === "navigate") {
+    event.respondWith(fetch(event.request).catch(function () { return caches.match(event.request); }));
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then(function (cached) {
       return cached || fetch(event.request).then(function (response) {
