@@ -128,13 +128,13 @@
             }
           } else {
             showError(
-              "The message could not be sent. Please email guess@velocitycontractingllc.com or call 806-252-7815."
+              "The message could not be sent. Please email guess@velocitycontractingllc.com or call (720) 459-4964."
             );
           }
         })
         .catch(function () {
           showError(
-            "The message could not be sent. Please email guess@velocitycontractingllc.com or call 806-252-7815."
+            "The message could not be sent. Please email guess@velocitycontractingllc.com or call (720) 459-4964."
           );
         });
     });
