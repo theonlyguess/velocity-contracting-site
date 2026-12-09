@@ -206,7 +206,7 @@ function lines(){
 }
 function totals(){ const l = lines(); document.getElementById("tot").innerHTML = unlocked() ?
   `<span>Inspection <b>${fmt(l.s[1])}</b></span><span>Options <b>${fmt(l.s[2])}</b></span><span>Added <b>${fmt(l.s[3])}</b></span><span>Labor <b>${fmt(l.L)}</b> · Material <b>${fmt(l.M)}</b></span>` : "";
-  document.getElementById("sms").href = "sms:+18062527815" + (/iPhone|iPad|Mac/.test(navigator.userAgent)?"&":"?") + "body=" + encodeURIComponent(l.txt); }
+  document.getElementById("sms").href = "sms:+17204594964" + (/iPhone|iPad|Mac/.test(navigator.userAgent)?"&":"?") + "body=" + encodeURIComponent(l.txt); }
 function applyPre(){ const P = PRE[who]; if(!P || dates["_pre3_"+who]) return;
   Object.entries(P.vals||{}).forEach(([id,v]) => { const cur = vals[id]||{}; if(!cur.l && !cur.m && !cur.n) vals[id] = Object.assign({}, v); });
   Object.entries(P.adds||{}).forEach(([id,v]) => { if(!adds[id]) adds[id] = Object.assign({who}, v); });
